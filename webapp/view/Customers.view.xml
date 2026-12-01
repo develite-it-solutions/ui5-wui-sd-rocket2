@@ -26,7 +26,22 @@
 
 							<VBox>
 								<HBox height="2rem" alignItems="Center">
+									<Text text="{KunnrStras}"/>
+								</HBox>
+								<HBox height="2rem" alignItems="Center">
 									<Text text="{ZipCode} {City}"/>
+								</HBox>
+								<HBox height="2rem" alignItems="Center">
+									<ObjectStatus
+										icon="sap-icon://tree"
+										text="{rocket2Online>/#Position/PgrCondCount/@sap:label}: {PgrCondCount}"
+										state="None" />
+								</HBox>
+								<HBox height="2rem" alignItems="Center">
+									<ObjectStatus
+										icon="sap-icon://product"
+										text="{rocket2Online>/#Position/PrdCondCount/@sap:label}: {PrdCondCount}"
+										state="None" />
 								</HBox>
 							</VBox>
 

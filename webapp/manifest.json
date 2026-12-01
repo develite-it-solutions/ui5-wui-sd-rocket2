@@ -3,20 +3,14 @@
   "sap.app": {
     "id": "wui.sd.rocket2",
     "type": "application",
-    "i18n": {
-      "bundleUrl": "i18n/i18n.properties",
-      "supportedLocales": [
-        ""
-      ],
-      "fallbackLocale": ""
-    },
+    "i18n": "i18n/i18n.properties",
     "title": "{{appTitle}}",
     "subTitle": "{{appSubTitle}}",
     "shortTitle": "{{appShortTitle}}",
     "info": "{{appInfo}}",
     "description": "{{appDescription}}",
     "applicationVersion": {
-      "version": "1.0.7"
+      "version": "1.0.13"
     },
     "dataSources": {
       "rocket2Online": {

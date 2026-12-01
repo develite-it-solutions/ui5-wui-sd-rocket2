@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+ xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+ <edmx:DataServices m:DataServiceVersion="2.0">
+  <Schema Namespace="W4E.RKT2_SRV" xml:lang="de" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+   <EntityType Name="Header" sap:content-version="1">
+    <Key><PropertyRef Name="SalesOrganization"/><PropertyRef Name="SalesRep"/></Key>
+    <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Verkaufsorganisation"/>
+    <Property Name="SalesRep" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Verkäufer"/>
+    <Property Name="SalesRepName" Type="Edm.String" MaxLength="70" sap:label="Verkäufer Name"/>
+    <Property Name="Manager" Type="Edm.String" MaxLength="10" sap:label="BL"/>
+    <Property Name="ManagerName" Type="Edm.String" MaxLength="70" sap:label="BL Name"/>
+    <Property Name="AreaManager" Type="Edm.String" MaxLength="8" sap:label="Bezirk"/>
+    <Property Name="AreaManagerName" Type="Edm.String" MaxLength="70" sap:label="Bezirksleiter name"/>
+    <Property Name="RegionalManager" Type="Edm.String" MaxLength="3" sap:label="Vertriebsregion"/>
+    <Property Name="CountOfCustomers" Type="Edm.Int32" sap:label="Anzahl Kunden" sap:heading="Anzahl Kunden in Rocket"/>
+    <Property Name="ValidOn" Type="Edm.DateTime" Precision="7" sap:label="Stichtag"/>
+    <Property Name="TurnoverCustomerAY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatz Kunde LJ"/>
+    <Property Name="TurnoverCustomerPY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatz Kunde VJ"/>
+    <Property Name="TurnoverConditionsAY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatz Kond. LJ"/>
+    <Property Name="TurnoverConditionsPY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatz Kond. VJ"/>
+    <Property Name="TurnoverDifferenceAY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatzdifferenz LJ"/>
+    <Property Name="TurnoverDifferencePY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatzdifferenz VJ"/>
+    <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:label="Währung" sap:semantics="currency-code"/>
+   </EntityType>
+   <EntityType Name="Position" sap:content-version="1">
+    <Key><PropertyRef Name="SalesOrganization"/><PropertyRef Name="SalesRep"/><PropertyRef Name="CustomerNo"/></Key>
+    <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Verkaufsorganisation"/>
+    <Property Name="SalesRep" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Verkäufer"/>
+    <Property Name="CustomerNo" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Kunde"/>
+    <Property Name="CustomerName" Type="Edm.String" MaxLength="70" sap:label="Name"/>
+    <Property Name="ZipCode" Type="Edm.String" MaxLength="10" sap:label="Postleitzahl"/>
+    <Property Name="City" Type="Edm.String" MaxLength="35" sap:label="Ort"/>
+    <Property Name="ValidOn" Type="Edm.DateTime" Precision="7" sap:label="Stichtag"/>
+    <Property Name="TurnoverCustomerAY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatz Kunde LJ"/>
+    <Property Name="TurnoverCustomerPY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatz Kunde VJ"/>
+    <Property Name="TurnoverConditionsAY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatz Kond. LJ"/>
+    <Property Name="TurnoverConditionsPY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatz Kond. VJ"/>
+    <Property Name="TurnoverDifferenceAY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatzdifferenz LJ"/>
+    <Property Name="TurnoverDifferencePY" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="Currency" sap:label="Umsatzdifferenz VJ"/>
+    <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:label="Währung" sap:semantics="currency-code"/>
+    <Property Name="SelectedOption" Type="Edm.Byte" sap:label="Ausgewählte Option"/>
+   </EntityType>
+   <EntityContainer Name="W4E_RKT2_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+    <EntitySet Name="HeaderSet" EntityType="W4E.RKT2_SRV.Header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false"/>
+    <EntitySet Name="PositionSet" EntityType="W4E.RKT2_SRV.Position" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false"/>
+   </EntityContainer>
+  </Schema>
+ </edmx:DataServices>
+</edmx:Edmx>

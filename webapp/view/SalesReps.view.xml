@@ -6,21 +6,38 @@
 		<f:content>
 			<List id="salesRepList" items="{/SalesRepSet}" noDataText="{i18n>salesRepsListNoDataText}" class="sapUiSmallMargin">
 				<CustomListItem type="Navigation" press="onPressSalesRep">
-					<VBox class="sapUiSmallMargin">
-						<Title text="{SalesRepName}" titleStyle="H4"/>
-						<HBox class="sapUiTinyMarginTop">
-							<core:Icon src="sap-icon://wui/wuerth-verkaeufer"/>
-							<Text class="sapUiTinyMarginBegin" text="{parts: ['SalesRep'], formatter: '.formatter.removeLeadingZeroes'}"/>
-							<core:Icon class="sapUiSmallMarginBegin" src="sap-icon://wui/building-office-b"/>
-							<Text class="sapUiTinyMarginBegin" text="{SalesOrganization}"/>
+					<VBox class="sapUiTinyMargin">
+						<HBox width="100%">
+							<!-- Avatar -->
+							<VBox>
+								<Avatar
+									src="{PhotoLink}"
+									displaySize="S"
+									showBorder="true"
+									imageFitType="Contain"
+									backgroundColor="Accent10"
+									class="sapUiSmallMarginBegin">
+								</Avatar>
+							</VBox>
+
+							<!-- Salesrep info -->
+							<VBox class="sapUiTinyMarginBegin" fitContainer="true" justifyContent="Center">
+								<Title text="{SalesRepName}" titleStyle="H4"/>
+								<HBox class="sapUiTinyMarginTop">
+									<core:Icon src="sap-icon://wui/wuerth-verkaeufer"/>
+									<Text class="sapUiTinyMarginBegin" text="{parts: ['SalesRep'], formatter: '.formatter.removeLeadingZeroes'}"/>
+									<core:Icon class="sapUiSmallMarginBegin" src="sap-icon://wui/building-office-b"/>
+									<Text class="sapUiTinyMarginBegin" text="{SalesOrganization}"/>
+								</HBox>
+								<form:SimpleForm editable="false" layout="ResponsiveGridLayout" backgroundDesign="Transparent">
+									<Label text="{rocket2Online>/#Header/Manager/@sap:label}"/><Text text="{ManagerName} / {parts: ['Manager'], formatter: '.formatter.removeLeadingZeroes'}"/>
+									<Label text="{rocket2Online>/#Header/AreaManager/@sap:label}"/><Text text="{AreaManagerName} / {parts: ['AreaManager'], formatter: '.formatter.removeLeadingZeroes'}"/>
+									<Label text="{rocket2Online>/#Header/RegionalManager/@sap:label}"/><Text text="{RegionalManager}"/>
+									<Label text="{rocket2Online>/#Header/CountOfCustomers/@sap:label}"/><Text text="{CountOfCustomers}"/>
+									<Label text="{rocket2Online>/#Header/ValidOn/@sap:label}"/><Text text="{path:'ValidOn', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}"/>
+								</form:SimpleForm>
+							</VBox>
 						</HBox>
-						<form:SimpleForm editable="false" layout="ResponsiveGridLayout" backgroundDesign="Transparent">
-							<Label text="{rocket2Online>/#Header/Manager/@sap:label}"/><Text text="{ManagerName} / {Manager}"/>
-							<Label text="{rocket2Online>/#Header/AreaManager/@sap:label}"/><Text text="{AreaManagerName} / {AreaManager}"/>
-							<Label text="{rocket2Online>/#Header/RegionalManager/@sap:label}"/><Text text="{RegionalManager}"/>
-							<Label text="{rocket2Online>/#Header/CountOfCustomers/@sap:label}"/><Text text="{CountOfCustomers}"/>
-							<Label text="{rocket2Online>/#Header/ValidOn/@sap:label}"/><Text text="{path:'ValidOn', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}"/>
-						</form:SimpleForm>
 					</VBox>
 				</CustomListItem>
 			</List>
