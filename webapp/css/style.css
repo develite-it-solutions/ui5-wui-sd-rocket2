@@ -82,31 +82,3 @@
         padding-left: 0;
     }
 }
-
-/* Use the actual list width so the FCL sidebar stays compact on wide screens. */
-.salesRepList {
-    container-name: salesReps;
-    container-type: inline-size;
-}
-@container salesReps (max-width: 599px) {
-    .salesRepDetails.sapUiRespGrid {
-        margin-top: 0.5rem !important;
-    }
-    .salesRepDetails.sapUiRespGrid > div {
-        margin-bottom: 0;
-    }
-    .salesRepDetails .salesRepDetail {
-        flex-direction: row;
-        align-items: baseline;
-        gap: 0.5rem;
-        margin-bottom: 0.25rem !important;
-    }
-    .salesRepDetail > .sapMLabel {
-        flex: 0 0 35%;
-        min-width: 0;
-    }
-    .salesRepDetail > .sapMText {
-        flex: 1 1 0%;
-        min-width: 0;
-    }
-}

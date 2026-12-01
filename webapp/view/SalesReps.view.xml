@@ -4,7 +4,7 @@
 		toggleHeaderOnTitleClick="{layoutModel>/salesRepsPage/titleClickable}">
 		<f:title><f:DynamicPageTitle><f:heading><Title text="{i18n>salesRepsPageHeaderText}"/></f:heading></f:DynamicPageTitle></f:title>
 		<f:content>
-			<List id="salesRepList" items="{/SalesRepSet}" noDataText="{i18n>salesRepsListNoDataText}" class="sapUiSmallMargin salesRepList">
+			<List id="salesRepList" items="{/SalesRepSet}" noDataText="{i18n>salesRepsListNoDataText}" class="sapUiSmallMargin">
 				<CustomListItem type="Navigation" press="onPressSalesRep">
 					<VBox class="sapUiTinyMargin">
 						<HBox width="100%">
@@ -33,24 +33,24 @@
 								</HBox>
 							</VBox>
 						</HBox>
-						<layout:Grid defaultSpan="XL4 L4 M6 S12" containerQuery="true" class="sapUiSmallMarginTop salesRepDetails">
-							<VBox class="sapUiTinyMarginBottom salesRepDetail">
+						<layout:Grid defaultSpan="XL4 L4 M6 S12" containerQuery="true" class="sapUiSmallMarginTop">
+							<VBox class="sapUiTinyMarginBottom">
 								<Label text="{rocket2Online>/#Header/Manager/@sap:label}" wrapping="true"/>
 								<Text text="{ManagerName} / {parts: ['Manager'], formatter: '.formatter.removeLeadingZeroes'}"/>
 							</VBox>
-							<VBox class="sapUiTinyMarginBottom salesRepDetail">
+							<VBox class="sapUiTinyMarginBottom">
 								<Label text="{rocket2Online>/#Header/AreaManager/@sap:label}" wrapping="true"/>
 								<Text text="{AreaManagerName} / {parts: ['AreaManager'], formatter: '.formatter.removeLeadingZeroes'}"/>
 							</VBox>
-							<VBox class="sapUiTinyMarginBottom salesRepDetail">
+							<VBox class="sapUiTinyMarginBottom">
 								<Label text="{rocket2Online>/#Header/RegionalManager/@sap:label}" wrapping="true"/>
 								<Text text="{RegionalManager}"/>
 							</VBox>
-							<VBox class="sapUiTinyMarginBottom salesRepDetail">
+							<VBox class="sapUiTinyMarginBottom">
 								<Label text="{rocket2Online>/#Header/CountOfCustomers/@sap:label}" wrapping="true"/>
 								<Text text="{CountOfCustomers}"/>
 							</VBox>
-							<VBox class="sapUiTinyMarginBottom salesRepDetail">
+							<VBox class="sapUiTinyMarginBottom">
 								<Label text="{rocket2Online>/#Header/ValidOn/@sap:label}" wrapping="true"/>
 								<Text text="{path:'ValidOn', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}"/>
 							</VBox>
