@@ -117,7 +117,7 @@
       }
     },
     "resources": {
-      "css": [],
+      "css": [{ "uri": "css/style.css" }],
       "js": [
         {
           "uri": "thirdparty/moment/moment-with-locales.min.js"

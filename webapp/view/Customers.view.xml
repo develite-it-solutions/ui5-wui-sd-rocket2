@@ -9,58 +9,35 @@
 			<Title text="{parts: ['i18n>customersPageHeaderText', '/SelectedSalesRep/SalesRepName'], formatter: 'jQuery.sap.formatMessage'}"/>
 		</f:heading></f:DynamicPageTitle></f:title>
 		<f:content>
-			<List id="customerList" items="{/CustomersSet}" noDataText="{i18n>customersListNoDataText}" class="sapUiSmallMargin">
-				<CustomListItem>
-					<VBox class="sapUiSmallMargin">
-						<ObjectStatus
-							icon="sap-icon://customer"
-							text="{CustomerNo}"
-							state="None" />
-						<Title class="sapUiTinyMarginTop" text="{CustomerName}" titleStyle="H4"/>
-						<HBox
-							width="100%"
-							class="sapUiTinyarginTop"
-							justifyContent="SpaceBetween"
-							alignItems="Start"
-							wrap="Wrap">
-
-							<VBox>
-								<HBox height="2rem" alignItems="Center">
-									<Text text="{KunnrStras}"/>
+			<List id="customerList" items="{/CustomersSet}" noDataText="{i18n>customersListNoDataText}" showSeparators="None" backgroundDesign="Transparent" class="customerCards">
+				<CustomListItem class="customerCard">
+					<VBox class="customerCardContent">
+						<HBox width="100%" wrap="Wrap" alignItems="Start" class="customerCardHeader">
+							<VBox class="customerIdentity">
+								<layoutData><FlexItemData growFactor="1" baseSize="60%" /></layoutData>
+								<Title text="{CustomerName}" level="H2" titleStyle="H3" wrapping="true" class="customerName" />
+								<HBox alignItems="Center" class="customerNumberRow">
+									<core:Icon src="sap-icon://customer" decorative="true" class="customerNumberIcon" />
+									<Text text="{parts: ['i18n>customersCustomerNumber', 'CustomerNo'], formatter: 'jQuery.sap.formatMessage'}" class="customerNumber" />
 								</HBox>
-								<HBox height="2rem" alignItems="Center">
-									<Text text="{ZipCode} {City}"/>
-								</HBox>
-								<HBox height="2rem" alignItems="Center">
-									<ObjectStatus
-										icon="sap-icon://tree"
-										text="{rocket2Online>/#Position/PgrCondCount/@sap:label}: {PgrCondCount}"
-										state="None" />
-								</HBox>
-								<HBox height="2rem" alignItems="Center">
-									<ObjectStatus
-										icon="sap-icon://product"
-										text="{rocket2Online>/#Position/PrdCondCount/@sap:label}: {PrdCondCount}"
-										state="None" />
-								</HBox>
+								<Text text="{KunnrStras} · {ZipCode} {City}" class="customerAddress" />
 							</VBox>
-
-							<!-- Auswahl Prisänderung -->
-							<RadioButtonGroup
-							 	columns="1"
-								selectedIndex="{SelectedOptionIndex}"
-								select=".onSelectRadioButton"
-							>
-								<buttons>
-									<RadioButton text="{i18n>customersRadioButtonYes}" />
-									<RadioButton text="{i18n>customersRadioButtonNo}" />
-								</buttons>
-							</RadioButtonGroup>
+							<VBox class="customerConditions">
+								<layoutData><FlexItemData growFactor="1" baseSize="35%" /></layoutData>
+								<ObjectStatus icon="sap-icon://tree" text="{PgrCondCount} {rocket2Online>/#Position/PgrCondCount/@sap:label}" state="None" class="customerConditionCount" />
+								<ObjectStatus icon="sap-icon://product" text="{PrdCondCount} {rocket2Online>/#Position/PrdCondCount/@sap:label}" state="None" class="customerConditionCount" />
+								<RadioButtonGroup columns="1" selectedIndex="{SelectedOptionIndex}" select=".onSelectRadioButton" class="customerConditionOptions">
+									<buttons>
+										<RadioButton text="{i18n>customersRadioButtonYes}" />
+										<RadioButton text="{i18n>customersRadioButtonNo}" />
+									</buttons>
+								</RadioButtonGroup>
+							</VBox>
 						</HBox>
 
 						<Panel
-							class="sapUiSmallMarginTop"
-							headerText="Details"
+							class="customerTurnover"
+							headerText="{i18n>customersTurnoverHeader}"
 							expandable="true"
 							expanded="false"
 							backgroundDesign="Transparent">
