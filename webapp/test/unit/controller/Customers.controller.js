@@ -25,7 +25,26 @@ sap.ui.define([
     QUnit.test("Stores PositionSet results without legacy transformations", (a) => {
         const row = {SalesRep:"0000001001", CustomerNo:"0000100001", SelectedOption:1};
         load().success({results:[row]});
-        a.deepEqual(f.model.getProperty("/CustomersSet/0"), row);
+        a.strictEqual(f.model.getProperty("/CustomersSet/0/SelectedOptionOriginal"), 1);
+        a.strictEqual(f.model.getProperty("/CustomersSet/0/SelectedOptionIndex"), 0);
+        a.strictEqual(f.app.getProperty("/hasChanges"), false);
+    });
+    QUnit.test("Changes and reverting selections update dirty state across customers", (a) => {
+        f.c._onCustomersLoaded({results: [{SelectedOption: 1}, {SelectedOption: "2"}]});
+        const select = (row, index) => f.c.onSelectRadioButton({
+            getSource: () => ({getBindingContext: () => f.model.getContext("/CustomersSet/" + row)}),
+            getParameter: () => index
+        });
+        select(0, 0); a.strictEqual(f.app.getProperty("/hasChanges"), false);
+        select(0, 1); a.strictEqual(f.app.getProperty("/hasChanges"), true);
+        select(1, 0); select(0, 0);
+        a.strictEqual(f.app.getProperty("/hasChanges"), true);
+        select(1, 1); a.strictEqual(f.app.getProperty("/hasChanges"), false);
+        select(0, 1); f.c._saveFailed();
+        a.strictEqual(f.app.getProperty("/hasChanges"), true);
+        f.c._saveSucceeded();
+        a.strictEqual(f.app.getProperty("/hasChanges"), false);
+        select(0, 1); a.strictEqual(f.app.getProperty("/hasChanges"), false);
     });
     QUnit.test("Missing arguments open the not-found target", (a) => {
         const display = H.spy();

@@ -1,7 +1,6 @@
 sap.ui.define([
-	"wui/sd/rocket2/controller/BaseController",
-	"sap/ui/model/json/JSONModel"
-], (BaseController, JSONModel) => {
+	"wui/sd/rocket2/controller/BaseController"
+], (BaseController) => {
 	"use strict";
 
 	/**
@@ -19,12 +18,6 @@ sap.ui.define([
 		 * @public
 		 */
 		onInit() {
-			const oModel = new JSONModel({
-				busy : false,
-				delay : 0
-			});
-			this.getView().setModel(oModel, "appView");
-
 			// apply content density mode to root
 			this.getView().addStyleClass(this.getOwnerComponent().getContentDensityClass());
 		}

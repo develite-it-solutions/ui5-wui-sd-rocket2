@@ -5,14 +5,11 @@
 	xmlns="sap.m"
 	xmlns:f="sap.f">
 
-	<App
-		id="app"
+	<f:FlexibleColumnLayout
+		id="flexibleColumnLayout"
 		busy="{appView>/busy}"
 		busyIndicatorDelay="{appView>/delay}">
-
-		<f:FlexibleColumnLayout id="flexibleColumnLayout">
-			<f:beginColumnPages />
-			<f:midColumnPages />
-		</f:FlexibleColumnLayout>
-	</App>
+		<f:beginColumnPages />
+		<f:midColumnPages />
+	</f:FlexibleColumnLayout>
 </mvc:View>

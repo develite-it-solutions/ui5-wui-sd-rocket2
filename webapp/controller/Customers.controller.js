@@ -16,7 +16,6 @@ sap.ui.define([
          */
         onInit() {
             this._oAppViewModel = this.getOwnerComponent().getModel("appView");
-			debugger;
             this._oDataModel = this.getOwnerComponent().getModel();
             this._oOnlineModel = this.getOwnerComponent().getModel("rocket2Online");
             this._sReadGroup = "ReadData";
@@ -88,11 +87,11 @@ sap.ui.define([
             const aCustomers = oData.results || [];
 
             aCustomers.forEach((oCustomer) => {
-				debugger;
-				oCustomer.SelectedOptionOriginal = oCustomer.SelectedOption;
+				oCustomer.SelectedOptionOriginal = Number(oCustomer.SelectedOption);
                 oCustomer.SelectedOptionIndex = Number(oCustomer.SelectedOption) - 1;
             });
             this._oDataModel.setProperty("/CustomersSet", aCustomers);
+            this._oAppViewModel.setProperty("/hasChanges", false);
         },
 
         /**
@@ -137,7 +136,6 @@ sap.ui.define([
         onSelectRadioButton(oEvent) {
 			let bHasChanges = false;
 
-			debugger;
             const oContext = oEvent.getSource().getBindingContext();
             const iSelectedIndex = oEvent.getParameter("selectedIndex");
 
@@ -149,22 +147,19 @@ sap.ui.define([
 
             this._oDataModel.setProperty(
                 "SelectedOption",
-                String(iSelectedIndex + 1),
+                iSelectedIndex + 1,
                 oContext
             );
 
 			const aCustomers = this._oDataModel.getProperty("/CustomersSet") || [];
 
 			aCustomers.forEach((oCustomer) => {
-				if (oCustomer.SelectedOption !== oCustomer.SelectedOptionOriginal) {
+				if (Number(oCustomer.SelectedOption) !== oCustomer.SelectedOptionOriginal) {
 					bHasChanges = true;
 				}
 			});
 			this._oAppViewModel.setProperty("/hasChanges", bHasChanges);
 
-			//let bHasChanges2 = this._oAppViewModel.getProperty("/hasChanges");
-			//let bHasChangesFromSaveButton = this.byId("saveButton").getModel("appView").getProperty("/hasChanges");
-			//let bDummy = this._oAppViewModel === this.byId("saveButton").getModel("appView");
 		},
 
         /**
@@ -180,7 +175,7 @@ sap.ui.define([
 			const aCustomers = this._oDataModel.getProperty("/CustomersSet") || [];
 
 			aCustomers.forEach((oCustomer) => {
-				if (oCustomer.SelectedOption !== oCustomer.SelectedOptionOriginal) {
+				if (Number(oCustomer.SelectedOption) !== oCustomer.SelectedOptionOriginal) {
 					bHasChanges = true;
 					aUpdate = {
 						SalesOrganization: oCustomer.SalesOrganization,
@@ -227,9 +222,10 @@ sap.ui.define([
 			const aCustomers = this._oDataModel.getProperty("/CustomersSet") || [];
 
 			aCustomers.forEach((oCustomer) => {
-				oCustomer.SelectedOptionOriginal = oCustomer.SelectedOption;
+				oCustomer.SelectedOptionOriginal = Number(oCustomer.SelectedOption);
 			});
 
+            this._oAppViewModel.setProperty("/hasChanges", false);
             this._oAppViewModel.setProperty("/busy", false);
 
             MessageToast.show(
