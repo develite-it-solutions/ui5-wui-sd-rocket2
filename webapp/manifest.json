@@ -16,7 +16,7 @@
     "info": "{{appInfo}}",
     "description": "{{appDescription}}",
     "applicationVersion": {
-      "version": "1.0.3"
+      "version": "1.0.7"
     },
     "dataSources": {
       "rocket2Online": {

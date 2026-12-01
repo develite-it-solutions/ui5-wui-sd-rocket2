@@ -14,7 +14,7 @@
 							<core:Icon class="sapUiSmallMarginBegin" src="sap-icon://wui/building-office-b"/>
 							<Text class="sapUiTinyMarginBegin" text="{SalesOrganization}"/>
 						</HBox>
-						<form:SimpleForm editable="false" layout="ResponsiveGridLayout">
+						<form:SimpleForm editable="false" layout="ResponsiveGridLayout" backgroundDesign="Transparent">
 							<Label text="{rocket2Online>/#Header/Manager/@sap:label}"/><Text text="{ManagerName} / {Manager}"/>
 							<Label text="{rocket2Online>/#Header/AreaManager/@sap:label}"/><Text text="{AreaManagerName} / {AreaManager}"/>
 							<Label text="{rocket2Online>/#Header/RegionalManager/@sap:label}"/><Text text="{RegionalManager}"/>
