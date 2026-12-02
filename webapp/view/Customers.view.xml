@@ -1,5 +1,5 @@
 <mvc:View controllerName="wui.sd.rocket2.controller.Customers"
-	xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f" xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form">
+	xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f" xmlns:core="sap.ui.core" xmlns:layout="sap.ui.layout">
 	<f:DynamicPage
 		id="idCustomersPage"
 		showFooter="true"
@@ -9,34 +9,33 @@
 			<Title text="{parts: ['i18n>customersPageHeaderText', '/SelectedSalesRep/SalesRepName'], formatter: 'jQuery.sap.formatMessage'}"/>
 		</f:heading></f:DynamicPageTitle></f:title>
 		<f:content>
-			<List id="customerList" items="{/CustomersSet}" noDataText="{i18n>customersListNoDataText}" showSeparators="None" backgroundDesign="Transparent" class="customerCards">
-				<CustomListItem class="customerCard">
-					<VBox class="customerCardContent">
-						<HBox width="100%" wrap="Wrap" alignItems="Start" class="customerCardHeader">
-							<VBox class="customerIdentity">
-								<layoutData><FlexItemData growFactor="1" baseSize="60%" /></layoutData>
-								<Title text="{CustomerName}" level="H2" titleStyle="H3" wrapping="true" class="customerName" />
-								<HBox alignItems="Center" class="customerNumberRow">
-									<core:Icon src="sap-icon://customer" decorative="true" class="customerNumberIcon" />
-									<Text text="{parts: ['i18n>customersCustomerNumber', 'CustomerNo'], formatter: 'jQuery.sap.formatMessage'}" class="customerNumber" />
+			<List id="customerList" items="{/CustomersSet}" noDataText="{i18n>customersListNoDataText}" showSeparators="None" backgroundDesign="Transparent" class="sapUiResponsiveMargin" width="auto">
+				<CustomListItem class="sapUiSmallMarginBottom">
+					<Panel backgroundDesign="Solid" class="sapUiResponsiveContentPadding">
+						<layout:Grid containerQuery="true" defaultSpan="L7 M7 S12" hSpacing="2" vSpacing="1" class="sapUiSmallMarginBottom">
+							<VBox>
+								<Title text="{CustomerName}" level="H2" titleStyle="H3" wrapping="true" class="sapUiSmallMarginBottom" />
+								<HBox alignItems="Center" class="sapUiSmallMarginBottom">
+									<core:Icon src="sap-icon://customer" decorative="true" size="1.75rem" color="Neutral" class="sapUiSmallMarginEnd" />
+									<Text text="{parts: ['i18n>customersCustomerNumber', 'CustomerNo'], formatter: 'jQuery.sap.formatMessage'}" />
 								</HBox>
-								<Text text="{KunnrStras} · {ZipCode} {City}" class="customerAddress" />
+								<Text text="{KunnrStras} · {ZipCode} {City}" />
 							</VBox>
-							<VBox class="customerConditions">
-								<layoutData><FlexItemData growFactor="1" baseSize="35%" /></layoutData>
-								<ObjectStatus icon="sap-icon://tree" text="{PgrCondCount} {rocket2Online>/#Position/PgrCondCount/@sap:label}" state="None" class="customerConditionCount" />
-								<ObjectStatus icon="sap-icon://product" text="{PrdCondCount} {rocket2Online>/#Position/PrdCondCount/@sap:label}" state="None" class="customerConditionCount" />
-								<RadioButtonGroup columns="1" selectedIndex="{SelectedOptionIndex}" select=".onSelectRadioButton" class="customerConditionOptions">
+							<VBox>
+								<layoutData><layout:GridData span="L5 M5 S12" /></layoutData>
+								<ObjectStatus icon="sap-icon://tree" text="{PgrCondCount} {rocket2Online>/#Position/PgrCondCount/@sap:label}" state="None" class="sapUiSmallMarginBottom" />
+								<ObjectStatus icon="sap-icon://product" text="{PrdCondCount} {rocket2Online>/#Position/PrdCondCount/@sap:label}" state="None" class="sapUiSmallMarginBottom" />
+								<RadioButtonGroup columns="1" selectedIndex="{SelectedOptionIndex}" select=".onSelectRadioButton" class="sapUiTinyMarginTop" width="100%">
 									<buttons>
-										<RadioButton text="{i18n>customersRadioButtonYes}" />
-										<RadioButton text="{i18n>customersRadioButtonNo}" />
+										<RadioButton text="{i18n>customersRadioButtonYes}" useEntireWidth="true" wrapping="true" />
+										<RadioButton text="{i18n>customersRadioButtonNo}" useEntireWidth="true" wrapping="true" />
 									</buttons>
 								</RadioButtonGroup>
 							</VBox>
-						</HBox>
+						</layout:Grid>
 
 						<Panel
-							class="customerTurnover"
+							class="sapUiNoContentPadding"
 							headerText="{i18n>customersTurnoverHeader}"
 							expandable="true"
 							expanded="false"
@@ -173,7 +172,7 @@
 								</items>
 							</Table>
 						</Panel>
-					</VBox>
+					</Panel>
 				</CustomListItem>
 			</List>
 		</f:content>

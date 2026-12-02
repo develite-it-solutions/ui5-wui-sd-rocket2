@@ -74,6 +74,7 @@
       "libs": {
         "sap.ui.core": {},
         "sap.m": {},
+        "sap.ui.layout": {},
         "wui.core": {},
         "wui.m": {}
       }
@@ -117,7 +118,7 @@
       }
     },
     "resources": {
-      "css": [{ "uri": "css/style.css" }],
+      "css": [],
       "js": [
         {
           "uri": "thirdparty/moment/moment-with-locales.min.js"
