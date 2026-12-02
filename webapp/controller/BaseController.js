@@ -1,8 +1,9 @@
 sap.ui.define([
 	"sap/ui/core/mvc/Controller",
 	"sap/ui/core/routing/History",
-	"sap/ui/core/Fragment"
-], (Controller, History, Fragment) => {
+	"sap/ui/core/Fragment",
+	"sap/m/MessageToast"
+], (Controller, History, Fragment, MessageToast) => {
 	"use strict";
 
 	/**
@@ -13,6 +14,108 @@ sap.ui.define([
 	 * @extends sap.ui.core.mvc.Controller
 	 */
 	return Controller.extend("wui.sd.rocket2.controller.BaseController", {
+
+        /**
+         * Submits pending changes to the backend.
+         * @private
+         * @param {function} [fnSuccess] Called after all changes have been saved
+         */
+        _saveCustomerChanges(fnSuccess) {
+			let bHasChanges = false;
+			let aUpdate = {};
+
+            this._oAppViewModel.setProperty("/busy", true);
+
+			const aCustomers = this._oDataModel.getProperty("/CustomersSet") || [];
+
+			aCustomers.forEach((oCustomer) => {
+				if (Number(oCustomer.SelectedOption) !== oCustomer.SelectedOptionOriginal) {
+					bHasChanges = true;
+					aUpdate = {
+						SalesOrganization: oCustomer.SalesOrganization,
+						SalesRep: oCustomer.SalesRep,
+						CustomerNo: oCustomer.CustomerNo,
+						SelectedOption: Number(oCustomer.SelectedOption)
+					};
+
+					const sPath = this._oOnlineModel.createKey("/PositionSet", {
+						SalesOrganization: oCustomer.SalesOrganization,
+						SalesRep: oCustomer.SalesRep,
+						CustomerNo: oCustomer.CustomerNo
+					});
+					this._oOnlineModel.update(sPath,
+						aUpdate,
+						{
+							groupId: "WriteData"
+						}
+					);
+				}
+			});
+
+			if (!bHasChanges) {
+				this._oAppViewModel.setProperty("/busy", false);
+				MessageToast.show(
+					this.getResourceBundle().getText(
+						"customerSaveNoChangesMessage"
+					)
+				);
+				return;
+			}
+            this._oOnlineModel.submitChanges({
+                groupId: "WriteData",
+                success: (oData) => {
+                    const aResponses = oData.__batchResponses || [];
+                    const bFailed = aResponses.some((oResponse) =>
+                        Number(oResponse.response && oResponse.response.statusCode) >= 400 ||
+                        (oResponse.__changeResponses || []).some((oChange) => Number(oChange.statusCode) >= 400)
+                    );
+                    if (bFailed) {
+                        this._saveFailed();
+                        return;
+                    }
+                    this._saveSucceeded();
+                    if (fnSuccess) {
+                        fnSuccess();
+                    }
+                },
+                error: this._saveFailed.bind(this)
+            });
+        },
+
+        /**
+         * Handles successful completion of the save request.
+         * @private
+         */
+        _saveSucceeded() {
+			const aCustomers = this._oDataModel.getProperty("/CustomersSet") || [];
+
+			aCustomers.forEach((oCustomer) => {
+				oCustomer.SelectedOptionOriginal = Number(oCustomer.SelectedOption);
+			});
+
+            this._oAppViewModel.setProperty("/hasChanges", false);
+            this._oAppViewModel.setProperty("/busy", false);
+
+            MessageToast.show(
+                this.getResourceBundle().getText(
+                    "customersSaveSucceededMessage"
+                )
+            );
+        },
+
+        /**
+         * Handles failed completion of the save request.
+         * @private
+         */
+        _saveFailed() {
+            this._oAppViewModel.setProperty("/busy", false);
+
+            MessageToast.show(
+                this.getResourceBundle().getText(
+                    "customersSaveFailedMessage"
+                )
+            );
+        },
 
 		/**
 		 * Convenience method for accessing the router.

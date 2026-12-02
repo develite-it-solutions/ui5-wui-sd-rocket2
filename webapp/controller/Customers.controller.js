@@ -163,90 +163,12 @@ sap.ui.define([
 		},
 
         /**
-         * Submits pending changes to the backend.
+         * Submits pending customer changes to the backend.
          * @public
          */
         onPressSaveButton() {
-			let bHasChanges = false;
-			let aUpdate = {};
-
-            this._oAppViewModel.setProperty("/busy", true);
-
-			const aCustomers = this._oDataModel.getProperty("/CustomersSet") || [];
-
-			aCustomers.forEach((oCustomer) => {
-				if (Number(oCustomer.SelectedOption) !== oCustomer.SelectedOptionOriginal) {
-					bHasChanges = true;
-					aUpdate = {
-						SalesOrganization: oCustomer.SalesOrganization,
-						SalesRep: oCustomer.SalesRep,
-						CustomerNo: oCustomer.CustomerNo,
-						SelectedOption: Number(oCustomer.SelectedOption)
-					};
-
-					const sPath = this._oOnlineModel.createKey("/PositionSet", {
-						SalesOrganization: oCustomer.SalesOrganization,
-						SalesRep: oCustomer.SalesRep,
-						CustomerNo: oCustomer.CustomerNo
-					});
-					this._oOnlineModel.update(sPath,
-						aUpdate,
-						{
-							groupId: this._sWriteGroup
-						}
-					);
-				}
-			});
-
-			if (!bHasChanges) {
-				this._oAppViewModel.setProperty("/busy", false);
-				MessageToast.show(
-					this.getResourceBundle().getText(
-						"customerSaveNoChangesMessage"
-					)
-				);
-				return;
-			}
-            this._oOnlineModel.submitChanges({
-                groupId: this._sWriteGroup,
-                success: this._saveSucceeded.bind(this),
-                error: this._saveFailed.bind(this)
-            });
-        },
-
-        /**
-         * Handles successful completion of the save request.
-         * @private
-         */
-        _saveSucceeded() {
-			const aCustomers = this._oDataModel.getProperty("/CustomersSet") || [];
-
-			aCustomers.forEach((oCustomer) => {
-				oCustomer.SelectedOptionOriginal = Number(oCustomer.SelectedOption);
-			});
-
-            this._oAppViewModel.setProperty("/hasChanges", false);
-            this._oAppViewModel.setProperty("/busy", false);
-
-            MessageToast.show(
-                this.getResourceBundle().getText(
-                    "customersSaveSucceededMessage"
-                )
-            );
-        },
-
-        /**
-         * Handles failed completion of the save request.
-         * @private
-         */
-        _saveFailed() {
-            this._oAppViewModel.setProperty("/busy", false);
-
-            MessageToast.show(
-                this.getResourceBundle().getText(
-                    "customersSaveFailedMessage"
-                )
-            );
+            this._saveCustomerChanges();
         }
+
     });
 });

@@ -2,8 +2,9 @@ sap.ui.define([
     "wui/sd/rocket2/controller/BaseController",
     "wui/sd/rocket2/model/formatter",
     "sap/m/MessageToast",
+    "sap/m/MessageBox",
     "sap/f/library"
-], function (BaseController, formatter, MessageToast, fioriLibrary) {
+], function (BaseController, formatter, MessageToast, MessageBox, fioriLibrary) {
     "use strict";
 
     return BaseController.extend("wui.sd.rocket2.controller.SalesReps", {
@@ -101,6 +102,31 @@ sap.ui.define([
          */
         _navToCustomer(sSalesOrganization, sSalesRep) {
             if (sSalesRep === this._sSelectedSalesRep) {
+                return;
+            }
+            if (this._oAppViewModel.getProperty("/hasChanges") === true) {
+                const oBundle = this.getResourceBundle();
+                const sSave = oBundle.getText("salesRepsSaveAction");
+                const sDiscard = oBundle.getText("salesRepsDiscardAction");
+                const sCancel = oBundle.getText("salesRepsCancelAction");
+
+                MessageBox.warning(oBundle.getText("salesRepsUnsavedChangesMessage"), {
+                    actions: [sSave, sDiscard, sCancel],
+                    emphasizedAction: sSave,
+                    onClose: (sAction) => {
+                        if (sAction === sSave) {
+                            this._saveCustomerChanges(() => this._navToCustomer(sSalesOrganization, sSalesRep));
+                        } else if (sAction === sDiscard) {
+                            const aCustomers = this._oDataModel.getProperty("/CustomersSet") || [];
+                            aCustomers.forEach((oCustomer, iIndex) => {
+                                this._oDataModel.setProperty(`/CustomersSet/${iIndex}/SelectedOption`, oCustomer.SelectedOptionOriginal);
+                                this._oDataModel.setProperty(`/CustomersSet/${iIndex}/SelectedOptionIndex`, oCustomer.SelectedOptionOriginal - 1);
+                            });
+                            this._oAppViewModel.setProperty("/hasChanges", false);
+                            this._navToCustomer(sSalesOrganization, sSalesRep);
+                        }
+                    }
+                });
                 return;
             }
             this._oAppViewModel.setProperty("/busy", true);
