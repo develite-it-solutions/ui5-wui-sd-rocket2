@@ -3,7 +3,10 @@
   "sap.app": {
     "id": "wui.sd.rocket2",
     "type": "application",
-    "i18n": "i18n/i18n.properties",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": []
+    },
     "title": "{{appTitle}}",
     "subTitle": "{{appSubTitle}}",
     "shortTitle": "{{appShortTitle}}",
@@ -70,10 +73,11 @@
     },
     "handleValidation": true,
     "dependencies": {
-      "minUI5Version": "1.120.26",
+      "minUI5Version": "1.108.0",
       "libs": {
         "sap.ui.core": {},
         "sap.m": {},
+        "sap.f": {},
         "sap.ui.layout": {},
         "wui.core": {},
         "wui.m": {}
@@ -87,7 +91,8 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "wui.sd.rocket2.i18n.i18n"
+          "bundleName": "wui.sd.rocket2.i18n.i18n",
+          "supportedLocales": []
         }
       },
       "rocket2Online": {
@@ -184,6 +189,6 @@
     "service": "wui.cp"
   },
   "sap.platform.cf": {
-    "ui5VersionNumber": "1.120.26"
+    "ui5VersionNumber": "1.108.55"
   }
 }

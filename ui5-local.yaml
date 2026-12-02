@@ -5,9 +5,11 @@ type: application
 
 framework:
   name: SAPUI5
-  version: 1.120.26
+  version: 1.108.55
   libraries:
     - name: sap.ui.core
+    - name: sap.f
+    - name: sap.ui.layout
     - name: sap.m
     - name: themelib_sap_horizon
     # Required for local FLP, samples etc.

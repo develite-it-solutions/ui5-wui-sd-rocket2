@@ -5,7 +5,7 @@ type: application
 
 framework:
   name: SAPUI5
-  version: 1.120.26
+  version: 1.108.55
 
 server:
   customMiddleware:
@@ -19,7 +19,7 @@ server:
             - /resources
             - /test-resources
           url: https://ui5.sap.com
-          version: 1.120.26
+          version: 1.108.55
         backend:
           - path: /sap/opu/odata
             url: https://odatang7.wgn.wuerth.com

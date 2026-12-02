@@ -38,7 +38,7 @@ module.exports = [
             }
         },
         rules: {
-            "wuiDeprecatedCheckPlugin/deprecated_check": [1, { ui5version: "1.120" }]
+            "wuiDeprecatedCheckPlugin/deprecated_check": [1, { ui5version: "1.108" }]
         }
     },
     {
@@ -50,7 +50,7 @@ module.exports = [
             "wuiDeprecatedCheckPlugin": wuiDeprecatedCheckPlugin
         },
         rules: {
-            "wuiDeprecatedCheckPlugin/deprecated_check": [1, { ui5version: "1.120" }]
+            "wuiDeprecatedCheckPlugin/deprecated_check": [1, { ui5version: "1.108" }]
         }
     }
 ]

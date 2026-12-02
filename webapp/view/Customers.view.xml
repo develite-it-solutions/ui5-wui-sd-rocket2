@@ -27,8 +27,8 @@
 								<ObjectStatus icon="sap-icon://product" text="{PrdCondCount} {rocket2Online>/#Position/PrdCondCount/@sap:label}" state="None" class="sapUiSmallMarginBottom" />
 								<RadioButtonGroup columns="1" selectedIndex="{SelectedOptionIndex}" select=".onSelectRadioButton" class="sapUiTinyMarginTop" width="100%">
 									<buttons>
-										<RadioButton text="{i18n>customersRadioButtonYes}" useEntireWidth="true" wrapping="true" />
-										<RadioButton text="{i18n>customersRadioButtonNo}" useEntireWidth="true" wrapping="true" />
+										<RadioButton text="{i18n>customersRadioButtonYes}" useEntireWidth="true" />
+										<RadioButton text="{i18n>customersRadioButtonNo}" useEntireWidth="true" />
 									</buttons>
 								</RadioButtonGroup>
 							</VBox>
